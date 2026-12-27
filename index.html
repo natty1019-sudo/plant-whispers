@@ -228,7 +228,7 @@ dialog::backdrop{background:#0a0f26cc}
 <dialog id="shd" aria-labelledby="shT"><div class="sh"><h3 id="shT">分享我的牌</h3><p id="shH">圖片製作中…</p>
 <img id="shI" alt="">
 <div class="seg" role="radiogroup" aria-label="圖片尺寸"><label><input type="radio" name="fmt" id="shF4" checked><span>貼文 4:5</span></label><label><input type="radio" name="fmt" id="shF9"><span>限時動態 9:16</span></label></div>
-<div class="nm"><label for="shY">圖片上的名字</label><input type="text" id="shY" maxlength="12" autocomplete="off" placeholder="可以不填，例如 Natty"></div>
+<div class="nm"><label for="shY">圖片上的名字</label><input type="text" id="shY" maxlength="12" autocomplete="off" placeholder="可以不填"></div>
 <label class="ck"><input type="checkbox" id="shX" checked>圖片放上解讀文字</label>
 <div class="row"><button class="btn" id="shS" hidden>儲存圖片</button><button class="btn" id="shC">複製分享文字和連結</button><button class="btn line" id="shN">關閉</button></div></div></dialog>
 <script>
@@ -391,10 +391,10 @@ const [sky,garden,...arts]=await Promise.all([loadSvg(1620,1080,'0 0 1200 800',$
 const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#121732');g.addColorStop(.5,'#1d2547');g.addColorStop(1,'#303d74');x.fillStyle=g;x.fillRect(0,0,W,H);
 if(story){x.drawImage(sky,-600,0,2280,1520);x.drawImage(garden,-440,H-465,1960,490)}else{x.drawImage(sky,-270,0);x.drawImage(garden,-180,H-330)}
 /* 內容可用的上下範圍；限時動態避開 IG 上下方的介面 */
-const A=story?300:66,B=story?1500:1118;
+const A=story?256:66,B=story?1500:1118;
 const T=(t,X,Y,f,col)=>{x.font=f;x.fillStyle=col;x.fillText(t,X,Y)};
 const box=(X,Y,w,h,rad,col)=>{x.beginPath();x.roundRect(X,Y,w,h,rad);x.fillStyle=col;x.fill()};
-x.textAlign='right';T('植感抽牌 by Natty',W-60,story?272:48,`500 ${story?26:22}px ${SANS}`,'#c9cee6');x.textAlign='center';
+x.textAlign='right';T('植感抽牌 by Natty',story?W-48:W-60,story?70:48,`500 ${story?26:22}px ${SANS}`,'#c9cee6');x.textAlign='center';
 /* 先算出解讀文字的行數，再把整組內容置中在畫面上緣和花園之間 */
 const lines=[],M=850,wide=t=>x.measureText(t).width>M;
 /* 優先在標點後換行，單一片語太長才逐字換行 */
